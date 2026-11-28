@@ -51,11 +51,9 @@ document.querySelectorAll('.review-copy').forEach(function(p){
 });
 })();
 
-/* ===== SETTINGS: change these two lines ===== */
-var ACCESS_KEY='YOUR_WEB3FORMS_ACCESS_KEY'; /* free key from web3forms.com, sent to the email you enter there */
-var FALLBACK_EMAIL='toastedvazhayilas@gmail.com'; /* used only if the key above is not set yet */
+var RECIPIENT_EMAIL='toastedvazhayilas@gmail.com';
 (function(){
-var f=document.getElementById('mform'),st=document.getElementById('fstat'),b=document.getElementById('fbtn');if(!f)return;
+var f=document.getElementById('mform'),st=document.getElementById('fstat');if(!f)return;
 f.addEventListener('submit',function(e){
   e.preventDefault();
   var d=new FormData(f),name=(d.get('name')||'').trim(),email=(d.get('email')||'').trim(),msg=(d.get('message')||'').trim();
@@ -63,17 +61,8 @@ f.addEventListener('submit',function(e){
   st.className='';
   if(d.get('botcheck'))return;
   if(!name||!email||!emailInput.checkValidity()||!msg){st.textContent='Please fill in your name, a valid email address and message.';st.className='err';return}
-  if(ACCESS_KEY.indexOf('YOUR_')===0){
-    location.href='mailto:'+FALLBACK_EMAIL+'?subject='+encodeURIComponent('Website message from '+name)+'&body='+encodeURIComponent(msg+'\n\nName: '+name+'\nEmail: '+email);
-    st.textContent='Opening your email app...';return;
-  }
-  b.disabled=true;st.textContent='Sending...';
-  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-    body:JSON.stringify({access_key:ACCESS_KEY,subject:'New website message from '+name,from_name:'Toasted Vazhayila website',name:name,email:email,message:msg})})
-  .then(function(r){return r.json()})
-  .then(function(j){if(j.success){st.textContent='Thank you! We have received your message.';st.className='ok';f.reset()}else{throw new Error(j.message)}})
-  .catch(function(){st.textContent='Could not send. Please message us on WhatsApp instead.';st.className='err'})
-  .then(function(){b.disabled=false});
+  location.href='mailto:'+RECIPIENT_EMAIL+'?subject='+encodeURIComponent('Website message from '+name)+'&body='+encodeURIComponent('Message: '+msg+'\n\nName: '+name+'\nEmail: '+email);
+  st.textContent='Opening your email app with the message ready to send...';
 });
 })();
 
