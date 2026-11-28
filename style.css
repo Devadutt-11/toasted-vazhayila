@@ -151,18 +151,22 @@ footer{display:flex;flex-direction:column;gap:30px;align-items:flex-start}
 .bp.ponnurunni-page{padding-top:96px}
 .bp .back{display:inline-block;margin-bottom:28px;text-decoration:none;font-weight:700}
 .bp h1{font-size:clamp(2.4rem,8vw,6rem);line-height:.95;letter-spacing:-.04em;margin:0 0 16px;font-weight:800}
-.ponnurunni-title{margin:0 0 36px}
-.ponnurunni-title .back{margin:0 0 28px;color:#fff}
-.ponnurunni-title .branch-brand,.ponnurunni-photo{display:none}
+.ponnurunni-title{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr;gap:24px;margin:0 -5vw 36px;padding:32px 5vw;background:var(--deep);color:#fff;overflow:hidden}
+.ponnurunni-title::before{content:"";position:absolute;inset:-24px;z-index:0;background:url(images/ponnurunni.jpeg) center/cover no-repeat;filter:blur(20px) brightness(.4);transform:scale(1.06)}
+.ponnurunni-copy,.ponnurunni-photo{position:relative;z-index:1}
+.ponnurunni-title .back{margin:0 0 20px;color:#fff}
+.ponnurunni-title .branch-brand{margin:0 0 8px;color:var(--gold);font-size:clamp(1.1rem,3vw,1.5rem);font-weight:800;letter-spacing:.02em}
+.ponnurunni-title h1{margin:0;color:#fff;text-shadow:0 3px 20px rgba(0,0,0,.45)}
+.ponnurunni-photo{display:block;width:100%;max-width:600px;height:auto;aspect-ratio:880/719;justify-self:center;padding:8px;border-radius:30px;background:var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.ponnurunni-photo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:22px}
 @media(min-width:900px){
   .ponnurunni-title{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.85fr) minmax(360px,1.15fr);align-items:center;gap:clamp(32px,4vw,64px);width:100%;max-width:1320px;min-height:clamp(420px,55vh,600px);margin:0 auto 48px;padding:clamp(32px,4vw,56px);background:var(--deep);color:#fff;border:8px solid var(--gold);border-radius:36px;overflow:hidden;box-shadow:0 24px 60px rgba(10,21,14,.32),0 0 0 10px rgba(47,107,58,.3)}
-  .ponnurunni-title::before{content:"";position:absolute;inset:-24px;z-index:0;background:url(images/ponnurunni.jpeg) center/cover no-repeat;filter:blur(20px) brightness(.4);transform:scale(1.06)}
   .ponnurunni-copy,.ponnurunni-photo{position:relative;z-index:1}
   .ponnurunni-title .back{margin:0 0 24px}
-  .ponnurunni-title .branch-brand{display:block;margin:0 0 12px;color:var(--gold);font-size:clamp(1.6rem,3vw,2.6rem);font-weight:800;letter-spacing:.02em;line-height:1.1}
+  .ponnurunni-title .branch-brand{margin:0 0 12px;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.1}
   .ponnurunni-title h1{margin:0;color:#fff;font-size:clamp(3.2rem,7vw,6rem);text-shadow:0 3px 20px rgba(0,0,0,.45)}
-  .ponnurunni-photo{display:block;width:100%;aspect-ratio:880/719;padding:10px;border-radius:32px;background:var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.4)}
-  .ponnurunni-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:24px}
+  .ponnurunni-photo{width:100%;max-width:none;height:auto;aspect-ratio:880/719;padding:10px;border-radius:32px}
+  .ponnurunni-photo img{object-fit:contain;border-radius:24px}
 }
 .bp .lead{max-width:50ch;font-size:1.1rem;margin:0 0 40px}
 .binfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-bottom:40px}
