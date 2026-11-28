@@ -76,6 +76,15 @@ f.addEventListener('submit',function(e){
 });
 })();
 
+/* review video: save data, pause when off screen */
+(function(){var v=document.getElementById('review-video');if(!v)return;
+var c=navigator.connection||{},slow=c.saveData||/2g|3g/.test(c.effectiveType||'');
+if(slow||matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();var source=v.querySelector('source');if(source)source.removeAttribute('src');v.load();return}
+function play(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play();else v.pause()})},{threshold:.1}).observe(v)}
+else play()
+})();
+
 /* hero video: save data, pause when off screen */
 (function(){var v=document.getElementById('hv'),bg=document.getElementById('hv-bg');if(!v)return;
 var c=navigator.connection||{},slow=c.saveData||/2g|3g/.test(c.effectiveType||'');
