@@ -166,7 +166,7 @@ footer{display:flex;flex-direction:column;gap:30px;align-items:flex-start}
   .ponnurunni-title .branch-brand{margin:0 0 12px;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.1}
   .ponnurunni-title h1{margin:0;color:#fff;font-size:clamp(3.2rem,7vw,6rem);text-shadow:0 3px 20px rgba(0,0,0,.45)}
   .ponnurunni-photo{width:100%;max-width:none;height:auto;aspect-ratio:880/719;padding:10px;border-radius:32px}
-  .ponnurunni-photo img{object-fit:contain;border-radius:24px}
+  .ponnurunni-photo img{object-fit:contain;border-radius:22px}
 }
 .bp.wayanad-page{padding-top:96px}
 .wayanad-title{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr;gap:24px;margin:0 -5vw 36px;padding:32px 5vw;background:var(--deep);color:#fff;overflow:hidden}
@@ -184,7 +184,7 @@ footer{display:flex;flex-direction:column;gap:30px;align-items:flex-start}
   .wayanad-title .branch-brand{margin:0 0 12px;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.1}
   .wayanad-title h1{margin:0;color:#fff;font-size:clamp(3.2rem,7vw,6rem);text-shadow:0 3px 20px rgba(0,0,0,.45)}
   .wayanad-photo{width:100%;max-width:430px;height:auto;aspect-ratio:726/948;padding:10px;border-radius:32px}
-  .wayanad-photo img{object-fit:contain;border-radius:24px}
+  .wayanad-photo img{object-fit:contain;border-radius:22px}
 }
 .bp.kakkanad-page{padding-top:96px}
 .kakkanad-title{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr;gap:24px;margin:0 -5vw 36px;padding:32px 5vw;background:var(--deep);color:#fff;overflow:hidden}
@@ -202,7 +202,7 @@ footer{display:flex;flex-direction:column;gap:30px;align-items:flex-start}
   .kakkanad-title .branch-brand{margin:0 0 12px;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.1}
   .kakkanad-title h1{margin:0;color:#fff;font-size:clamp(3.2rem,7vw,6rem);text-shadow:0 3px 20px rgba(0,0,0,.45)}
   .kakkanad-photo{width:100%;max-width:none;height:auto;aspect-ratio:1280/820;padding:10px;border-radius:32px}
-  .kakkanad-photo img{object-fit:contain;border-radius:24px}
+  .kakkanad-photo img{object-fit:contain;border-radius:22px}
 }
 .bp .lead{max-width:50ch;font-size:1.1rem;margin:0 0 40px}
 .binfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-bottom:40px}
