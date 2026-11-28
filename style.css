@@ -148,8 +148,12 @@ footer{display:flex;flex-direction:column;gap:30px;align-items:flex-start}
 
 /* BRANCH PAGES */
 .bp{min-height:100vh;padding:150px 5vw 12vh;background:var(--bg)}
+.bp.ponnurunni-page{padding-top:96px}
 .bp .back{display:inline-block;margin-bottom:28px;text-decoration:none;font-weight:700;color:var(--pink)}
 .bp h1{font-size:clamp(2.4rem,8vw,6rem);line-height:.95;letter-spacing:-.04em;margin:0 0 16px;font-weight:800}
+.ponnurunni-title{min-height:clamp(260px,42vh,500px);margin:0 -5vw 36px;padding:32px 5vw;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(90deg,rgba(10,21,14,.78),rgba(10,21,14,.22)),url(images/ponnurunni.jpeg) center 45%/cover no-repeat;color:#fff}
+.ponnurunni-title .back{margin:0 0 20px;color:#fff}
+.ponnurunni-title h1{margin:0;color:#fff;text-shadow:0 3px 20px rgba(0,0,0,.45)}
 .bp .lead{max-width:50ch;font-size:1.1rem;margin:0 0 40px}
 .binfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-bottom:40px}
 .binfo>div{background:var(--card);border-radius:22px;padding:26px}
