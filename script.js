@@ -53,7 +53,7 @@ document.querySelectorAll('.review-copy').forEach(function(p){
 
 /* ===== SETTINGS: change these two lines ===== */
 var ACCESS_KEY='YOUR_WEB3FORMS_ACCESS_KEY'; /* free key from web3forms.com, sent to the email you enter there */
-var FALLBACK_EMAIL='you@example.com';       /* used only if the key above is not set yet */
+var FALLBACK_EMAIL='toastedvazhayilas@gmail.com'; /* used only if the key above is not set yet */
 (function(){
 var f=document.getElementById('mform'),st=document.getElementById('fstat'),b=document.getElementById('fbtn');if(!f)return;
 f.addEventListener('submit',function(e){
