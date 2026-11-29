@@ -10,10 +10,12 @@ a{color:inherit}
 nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 5vw 14px;color:#fff;mix-blend-mode:normal}
 nav.solid{background:var(--deep);color:#fff}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.01em}
-.lbadge{display:grid;place-items:center;width:62px;height:44px;border-radius:10px;background:#0c2417;overflow:hidden;flex:none}.lbadge img{width:100%;height:100%;object-fit:contain}.lbadge b{color:var(--gold)}
+.lbadge{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#0c2417;overflow:hidden;flex:none}.lbadge img{display:block;width:100%;height:100%;object-fit:contain}.lbadge b{color:var(--gold)}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
 nav ul a{text-decoration:none;font-size:.95rem}
-.btn{display:inline-block;background:var(--pink);color:#fff;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn{display:inline-block;background:var(--pink);color:#fff;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,filter .25s}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);filter:brightness(1.05);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.btn:active{transform:translateY(-1px) scale(.98);box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:720px){nav ul{display:none}}
 
@@ -141,7 +143,8 @@ form.mf{background:var(--card);border-radius:24px;padding:28px;display:grid;gap:
 footer{display:flex;flex-direction:column;gap:30px;align-items:flex-start}
 
 @media(prefers-reduced-motion:reduce){
-.lc,.soc a,.soc a svg{transition:none}
+.lc,.soc a,.soc a svg,.btn{transition:none}
+.btn:hover,.btn:focus-visible,.btn:active{transform:none}
 .hero h1 span{animation:none;transform:none;opacity:1}
 .rev{opacity:1;transform:none;transition:none}.say .big span{opacity:1}
 }
@@ -205,6 +208,7 @@ footer{display:flex;flex-direction:column;gap:30px;align-items:flex-start}
   .kakkanad-photo img{border-radius:22px}
 }
 .bp .lead{max-width:50ch;font-size:1.1rem;margin:0 0 40px}
+.contact-title{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1;letter-spacing:-.03em;margin:0 0 20px;font-weight:800}
 .binfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-bottom:40px}
 .binfo>div{background:var(--card);border-radius:22px;padding:26px}
 .binfo h3{margin:0 0 8px;font-size:1.2rem;color:var(--leaf)}
