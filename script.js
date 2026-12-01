@@ -66,30 +66,70 @@ f.addEventListener('submit',function(e){
 });
 })();
 
-/* review video: loop while visible */
-(function(){var v=document.getElementById('review-video');if(!v)return;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();return}
-function play(){v.loop=true;v.muted=true;v.playsInline=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
-if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)play();else v.pause()})},{threshold:.1}).observe(v)}
-else play()
-})();
+/* ---------------------------------------------------------------
+   Background videos (hero, hero blurred bg, reviews) - iOS safe
+   - iOS blocks autoplay in Low Power Mode: we retry on the first tap/click/key
+   - iOS restores pages from back/forward cache with videos paused: retry on pageshow
+   - Set RESPECT_REDUCED_MOTION=true to pause these videos for people who have
+     "Reduce Motion" on (many iPhones do, so it is off here)
+---------------------------------------------------------------- */
+(function(){
+var RESPECT_REDUCED_MOTION=false;
+var reduced=RESPECT_REDUCED_MOTION&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var hv=document.getElementById('hv'),bg=document.getElementById('hv-bg'),rv=document.getElementById('review-video');
+var tv=document.getElementById('tandoor-video');
+var vids=[hv,bg,rv,tv].filter(Boolean);
+if(!vids.length)return;
+var desktop=matchMedia('(min-width:900px)');
 
-/* hero video: loop while visible */
-(function(){var v=document.getElementById('hv'),bg=document.getElementById('hv-bg');if(!v)return;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){[v,bg].forEach(function(video){if(video)video.pause()});return}
-var desktop=matchMedia('(min-width:900px)'),syncPending=false;
-function play(video){if(!video)return;video.loop=true;video.muted=true;video.playsInline=true;var p=video.play();if(p&&p.catch)p.catch(function(){})}
-function inView(){var r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+function prep(v){
+  v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;
+  v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+}
+function visible(v){var r=v.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width>0}
+function wanted(v){if(reduced)return false;if(v===bg&&!desktop.matches)return false;return visible(v)}
+function play(v){
+  if(!v||reduced)return;
+  prep(v);
+  var p=v.play();
+  if(p&&p.catch)p.catch(function(){/* blocked (e.g. Low Power Mode): retried on next gesture */});
+}
 function syncBackground(){
   if(!bg)return;
-  if(desktop.matches&&inView()){
-    if(v.readyState>=1&&bg.readyState>=1)bg.currentTime=v.currentTime;
-    else if(!syncPending){syncPending=true;bg.addEventListener('loadedmetadata',function(){syncPending=false;if(desktop.matches&&inView()){if(v.readyState>=1)bg.currentTime=v.currentTime;play(bg)}},{once:true})}
-    play(bg)
-  }
-  else bg.pause();
+  if(desktop.matches&&hv&&visible(hv)&&!reduced){
+    try{if(hv.readyState>=1&&bg.readyState>=1)bg.currentTime=hv.currentTime}catch(e){}
+    play(bg);
+  }else bg.pause();
 }
-if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play(v);syncBackground()}else{v.pause();if(bg)bg.pause()}})},{threshold:.1}).observe(v)}
-else{play(v);syncBackground()}
+function kick(){
+  vids.forEach(function(v){if(v.paused&&wanted(v))play(v)});
+  syncBackground();
+}
+
+vids.forEach(function(v){
+  prep(v);
+  v.addEventListener('loadeddata',function(){if(v.paused&&wanted(v))play(v)});
+  v.addEventListener('canplay',function(){if(v.paused&&wanted(v))play(v)});
+});
+
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var v=e.target;
+    if(e.isIntersecting){
+      if(v===bg)syncBackground();else play(v);
+      if(v===hv)syncBackground();
+    }else{
+      v.pause();
+      if(v===hv&&bg)bg.pause();
+    }
+  })},{threshold:.1});
+  vids.forEach(function(v){io.observe(v)});
+}else{vids.forEach(play);syncBackground()}
+
+/* iOS only lets play() through after a real user gesture when autoplay was blocked */
+['touchend','pointerup','click','keydown'].forEach(function(g){addEventListener(g,kick,{passive:true})});
+addEventListener('pageshow',kick);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)kick()});
 addEventListener('resize',syncBackground);
+kick();
 })();
