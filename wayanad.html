@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toasted Vazhayila Wayanad | Kerala Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.wayanad-menu{margin:0 0 48px}
+.wayanad-menu>h2{font-size:clamp(2rem,5vw,3.5rem);line-height:1;letter-spacing:-.03em;margin:0 0 24px;font-weight:800}
+.wayanad-menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.wayanad-menu-card{position:relative;isolation:isolate;overflow:hidden;background:var(--card);border:2px solid rgba(47,107,58,.18);border-radius:22px;padding:26px}
+.wayanad-menu-card::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--menu-image) center/cover no-repeat;opacity:.16}
+.wayanad-menu-card h3{margin:0 0 12px;font-size:1.3rem;color:var(--leaf)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .wayanad-menu-card h3{color:var(--leaf2)}}
+:root[data-theme="dark"] .wayanad-menu-card h3{color:var(--leaf2)}
+.wayanad-menu-items{list-style:none;margin:0;padding:0}
+.wayanad-menu-items li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.2)}
+.wayanad-menu-items li:last-child{border-bottom:0;padding-bottom:0}
+.wayanad-menu-items li:first-child{padding-top:0}
+.menu-price{flex:none;color:var(--pink);font-weight:800;white-space:nowrap}
+.wayanad-menu-items small{font-size:.85em;opacity:.75}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav id="nav" class="solid">
+  <a class="logo" href="index.html" aria-label="Toasted Vazhayila home"><span class="lbadge"><img src="images/new%20logo.png" alt="" width="48" height="48"></span>Toasted Vazhayila</a>
+  <ul><li><a href="index.html#about">About</a></li><li><a href="index.html#say">Reviews</a></li><li><a href="index.html#loc">Locations</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+  <a class="btn" href="tel:9744227973">Call</a>
+</nav>
+<main class="bp wayanad-page">
+  <div class="wayanad-title">
+    <div class="wayanad-copy">
+      <a class="back btn" href="index.html#loc">Back</a>
+      <p class="branch-brand">Toasted Vazhayila</p>
+      <h1>Wayanad</h1>
+    </div>
+    <div class="wayanad-photo">
+      <img src="images/wayand main.png" alt="Toasted Vazhayila Wayanad restaurant" width="726" height="948">
+    </div>
+  </div>
+  <p class="lead">Authentic Kerala seafood and banana leaf meals at our Wayanad kitchen, cooked the traditional way.</p>
+  <section class="wayanad-menu" id="menu" aria-labelledby="wayanad-menu-title">
+    <h2 id="wayanad-menu-title">Wayanad Menu</h2>
+    <div class="wayanad-menu-grid">
+      <article class="wayanad-menu-card" style="--menu-image:url('images/waynad%20menu/piddi.png')">
+        <h3>Traditional Delights</h3>
+        <ul class="wayanad-menu-items">
+          <li><span>Pidi</span><span class="menu-price">₹70.00</span></li>
+          <li><span>Kappa Biriyani</span><span class="menu-price">₹140.00</span></li>
+          <li><span>Puttu</span><span class="menu-price">₹30.00</span></li>
+          <li><span>Kappa</span><span class="menu-price">₹50.00</span></li>
+          <li><span>Kallappam</span><span class="menu-price">₹15.00</span></li>
+        </ul>
+      </article>
+      <article class="wayanad-menu-card" style="--menu-image:url('images/waynad%20menu/beef.png')">
+        <h3>Curries &amp; Fries</h3>
+        <ul class="wayanad-menu-items">
+          <li><span>Chicken Varutharacha Curry</span><span class="menu-price">₹150.00</span></li>
+          <li><span>Beef Curry</span><span class="menu-price">₹140.00</span></li>
+          <li><span>Chicken 65 <small>(8 pcs)</small></span><span class="menu-price">₹180.00</span></li>
+          <li><span>Beef Fry</span><span class="menu-price">₹140.00</span></li>
+        </ul>
+      </article>
+      <article class="wayanad-menu-card" style="--menu-image:url('images/waynad%20menu/combo.png')">
+        <h3>Signature Dishes</h3>
+        <ul class="wayanad-menu-items">
+          <li>Chatti Choru</li>
+          <li>Chatti Biriyani</li>
+          <li>Mandi Rice + Chicken Fry</li>
+          <li>Wayanadan Ellum Kappayum</li>
+        </ul>
+      </article>
+      <article class="wayanad-menu-card" style="--menu-image:url('images/waynad%20menu/piddi.png')">
+        <h3>Traditional Favourites</h3>
+        <ul class="wayanad-menu-items">
+          <li>Kallappom</li>
+          <li>Steamed Bread</li>
+          <li>Puttu</li>
+          <li>Kappa</li>
+          <li>Ney Pathal</li>
+          <li>Neychoru</li>
+        </ul>
+      </article>
+      <article class="wayanad-menu-card" style="--menu-image:url('images/waynad%20menu/specials.png')">
+        <h3>Seafood Specials</h3>
+        <ul class="wayanad-menu-items">
+          <li>Meen Kudampuliyittu Vattichathu</li>
+          <li>Fish Mango Curry</li>
+        </ul>
+      </article>
+      <article class="wayanad-menu-card" style="--menu-image:url('images/waynad%20menu/beef.png')">
+        <h3>Beef Specials</h3>
+        <ul class="wayanad-menu-items">
+          <li>Pothu Curry</li>
+          <li>Pothu Fry</li>
+          <li>Pothum Karal Varattiyathu</li>
+          <li>Pothumkal</li>
+          <li>Botti Varutharachathu</li>
+        </ul>
+      </article>
+      <article class="wayanad-menu-card" style="--menu-image:url('images/waynad%20menu/chicken.png')">
+        <h3>Chicken Specials</h3>
+        <ul class="wayanad-menu-items">
+          <li>Varutharacha Kozhi Curry</li>
+          <li>Wayanadan Kozhi Curry</li>
+          <li>Kozhi Perattu</li>
+          <li>Chicken Stew</li>
+          <li>Chicken 65</li>
+        </ul>
+      </article>
+      <article class="wayanad-menu-card" style="--menu-image:url('images/waynad%20menu/tea%20and%20snacks.png')">
+        <h3>Tea &amp; Snacks</h3>
+        <ul class="wayanad-menu-items">
+          <li>Irani Chaya</li>
+          <li>Bun Muska</li>
+          <li>Pazham Pori</li>
+        </ul>
+      </article>
+      <article class="wayanad-menu-card" style="--menu-image:url('images/waynad%20menu/specials.png')">
+        <h3>Others</h3>
+        <ul class="wayanad-menu-items">
+          <li>Mysore Butter Roast</li>
+          <li>Butter Podi Idli</li>
+          <li>Paal Kappa</li>
+          <li>Fish Mulakitta Curry</li>
+        </ul>
+      </article>
+    </div>
+    <p class="menu-price-note">Food prices may vary slightly due to market prices.</p>
+  </section>
+  <h2 class="contact-title">Contact Details</h2>
+  <div class="binfo">
+    <div><h3>Address</h3><p>Mysore Road, Mananthavady, Keralam 670645</p></div>
+
+    <div><h3>Reservations</h3><p>Call 9744227973 and we will keep a leaf ready.</p></div>
+  </div>
+  <div class="bact">
+    <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/CzbYzQHveuMpPSgx8">Get directions</a>
+    <a class="btn alt" href="tel:9744227973">Call 9744227973</a>
+    <a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/919744227973?text=Hello%20Toasted%20Vazhayila%20Wayanad%2C%20I%20would%20like%20to%20ask%20about%20">WhatsApp</a>
+  </div>
+</main>
+<footer><span>Copyright 2026 Toasted Vazhayila, a unit of Jovic Hospitality.</span></footer>
+<script src="script.js" defer></script>
+</body>
+</html>
